@@ -34,7 +34,8 @@
             installPhase = ''
               mkdir -p $out/share/drg-save-editor
               cp -r src $out/share/drg-save-editor/
-              cp guids.json $out/share/drg-save-editor/
+              cp game_data.json $out/share/drg-save-editor/
+              cp game_locales.json $out/share/drg-save-editor/
               cp editor.ui $out/share/drg-save-editor/
               cp readme.md $out/share/drg-save-editor/
 
