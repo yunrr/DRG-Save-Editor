@@ -87,7 +87,7 @@ Some notes:
 
 ## Changelog
 
-- Unreleased
+- v1.11.0
   - Import Season 7 GUID and official names from the game package; add 22 weapon overclocks missing from the previous catalog.
   - Add 17 editor languages; use official per-locale game names and record missing `Game.locres` translations with the game's English fallback.
   - Use one tagged-property locator for season reading and writing, including single-season saves; reject malformed season fields rather than writing fixed offsets.
