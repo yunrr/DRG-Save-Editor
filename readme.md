@@ -88,12 +88,16 @@ Some notes:
 ## Changelog
 
 - v1.11.0
-  - Import Season 7 GUID and official names from the game package; add 22 weapon overclocks missing from the previous catalog.
-  - Add 17 editor languages; use official per-locale game names and record missing `Game.locres` translations with the game's English fallback.
-  - Use one tagged-property locator for season reading and writing, including single-season saves; reject malformed season fields rather than writing fixed offsets.
-  - Preserve edits when switching language; use stable GUIDs/status values for inventory actions and filters.
-  - Keep the original English-name sort order across languages, including inventory sorting and the original status-filter positions.
-  - Import official forging costs for cosmetics as well as weapons.
+  - Import official DRG schematic catalog ([#123](https://github.com/AnthonyMichaelTDM/DRG-Save-Editor/pull/123) by [@Xeltra233](https://github.com/Xeltra233))
+    - Season 7 GUID and official names imported from the game package; add 22 weapon overclocks missing from the previous catalog.
+    - Import official forging costs for cosmetics as well as weapons.
+  - Add Season 7 save compatibility ([#124](https://github.com/AnthonyMichaelTDM/DRG-Save-Editor/pull/124) by [@Xeltra233](https://github.com/Xeltra233))
+    - Use one tagged-property locator for season reading and writing, including single-season saves; reject malformed season fields rather than writing fixed offsets.
+  - Add English and Chinese editor localization ([#125](https://github.com/AnthonyMichaelTDM/DRG-Save-Editor/pull/125) by [@Xeltra233](https://github.com/Xeltra233))
+    - Preserve edits when switching language; use stable GUIDs/status values for inventory actions and filters.
+  - Add 14 official game locales ([#126](https://github.com/AnthonyMichaelTDM/DRG-Save-Editor/pull/126) by [@Xeltra233](https://github.com/Xeltra233))
+    - Add 17 editor languages; use official per-locale game names and record missing `Game.locres` translations with the game's English fallback.
+    - Keep the original English-name sort order across languages, including inventory sorting and the original status-filter positions.
 
 - v1.10.0
   - assorted bug fixes and maintenance (#112, #113)
