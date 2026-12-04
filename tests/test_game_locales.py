@@ -44,6 +44,36 @@ def tree_identity_order(parent):
                  for i in range(parent.childCount()))
 
 
+def assert_caption_fits(label: QLabel, language: str) -> None:
+    # Allow small cross-platform font-metric differences, not substantial clipping.
+    tolerance_px = 2
+    text_width = label.fontMetrics().horizontalAdvance(label.text())
+    available_width = label.contentsRect().width()
+    assert text_width <= available_width + tolerance_px, (
+        f"{language}: {label.objectName()!r} ({label.text()!r}) "
+        f"has text_width={text_width}px, available_width={available_width}px "
+        f"(tolerance={tolerance_px}px)"
+    )
+
+
+@pytest.mark.parametrize(("overflow_px", "should_fit"), [
+    (0, True),
+    (1, True),
+    (2, True),
+    (3, False),
+    (14, False),
+])
+def test_caption_width_tolerance_is_bounded(qtbot, overflow_px, should_fit):
+    label = QLabel("Caption width tolerance")
+    qtbot.addWidget(label)
+    label.setFixedWidth(label.fontMetrics().horizontalAdvance(label.text()) - overflow_px)
+    if should_fit:
+        assert_caption_fits(label, "en")
+    else:
+        with pytest.raises(AssertionError):
+            assert_caption_fits(label, "en")
+
+
 def test_supported_locales_render_official_names_and_preserve_ui_state(qtbot, save_data):
     widget = EditorUI(language="en")
     qtbot.addWidget(widget.inner)
@@ -81,9 +111,7 @@ def test_supported_locales_render_official_names_and_preserve_ui_state(qtbot, sa
         assert widget.inner.layoutDirection() == expected_direction
         for label in widget.inner.findChildren(QLabel):
             if label.text() and label.width() > 0:
-                assert label.fontMetrics().horizontalAdvance(label.text()) <= (
-                    label.contentsRect().width()
-                )
+                assert_caption_fits(label, language)
 
 
 def test_locale_bundle_keeps_editor_labels_complete_and_tracks_official_fallbacks():
